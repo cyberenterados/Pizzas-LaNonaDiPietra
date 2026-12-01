@@ -171,3 +171,7 @@ body.admin-view, body.full-menu-view {
     .admin-view .action-icon { min-height: 44px; }
 }
 
+.admin-view .admin-access { max-width: 28rem; margin: clamp(1.5rem, 7vw, 4rem) auto; }
+.admin-access-status { color: var(--color-pomodoro); margin: .6rem 0; font-size: .85rem; }
+.admin-access-status:empty { margin: 0; }
+.admin-access .btn { margin-top: .65rem; }

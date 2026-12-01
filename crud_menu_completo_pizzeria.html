@@ -237,7 +237,19 @@
         <a class="admin-public-link" href="index.html">Ver menú público</a>
     </header>
 
-    <main class="container workspace">
+    <section class="container admin-access" id="adminAccess" aria-labelledby="adminAccessTitle">
+        <form id="adminAccessForm" class="workspace-panel" method="post">
+            <div class="workspace-heading"><h1 id="adminAccessTitle">Acceso a administración</h1></div>
+            <div class="form-group">
+                <label for="adminPassword">Clave de la demo</label>
+                <input id="adminPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <p id="adminAccessStatus" class="admin-access-status" role="status"></p>
+            <button type="submit" class="btn">Entrar al panel</button>
+        </form>
+    </section>
+
+    <main class="container workspace" id="adminWorkspace" hidden inert>
         <nav class="workspace-nav" aria-label="Administración">
             <button type="button" data-workspace="menu" aria-pressed="true">Carta y PDF</button>
             <button type="button" data-workspace="promos" aria-pressed="false">Promociones</button>
@@ -331,7 +343,7 @@
     </main>
 
     <!-- Modal Formulario -->
-    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-overlay" id="modalOverlay" inert>
         <div class="modal product-edit-modal">
             <div class="modal-title" id="modalHeading">Editar Producto</div>
             <div class="product-edit-layout">
@@ -409,6 +421,39 @@
         </div>
     </div>
 
+    <script>
+        (() => {
+            const access = document.getElementById('adminAccess');
+            const workspace = document.getElementById('adminWorkspace');
+            const password = document.getElementById('adminPassword');
+            const status = document.getElementById('adminAccessStatus');
+            const demoKeyHash = 'c2f5d69923256351312e4a4a508625ea958ec0eaf30282053065733f16a81df8';
+
+            access.querySelector('form').addEventListener('submit', async event => {
+                event.preventDefault();
+                status.textContent = '';
+                if (!globalThis.crypto?.subtle) {
+                    status.textContent = 'Abrí la demo por HTTPS o desde localhost para ingresar.';
+                    return;
+                }
+
+                const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password.value));
+                const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+                if (hash !== demoKeyHash) {
+                    status.textContent = 'Clave incorrecta. Volvé a intentarlo.';
+                    password.select();
+                    return;
+                }
+
+                password.value = '';
+                access.hidden = true;
+                workspace.inert = false;
+                workspace.hidden = false;
+                document.getElementById('modalOverlay').inert = false;
+                workspace.querySelector('button').focus();
+            });
+        })();
+    </script>
     <script src="product-photos.js"></script>
     <script src="catalog.js"></script>
     <script src="promotions.js"></script>

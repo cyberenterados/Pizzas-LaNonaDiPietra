@@ -174,3 +174,16 @@ if (orderPhone) {
 renderMobileMenu();
 updateCartUI();
 
+const studioPhone = '5491124926302'; // WhatsApp comercial de EfectoLocal en formato internacional, solo dígitos.
+const studioMessage = 'Hola, EfectoLocal. Estuve viendo la web de la pizzería La Nona di Pietra y me gustaría que me asesoren para proyectar mi negocio en internet.';
+
+if (/^[1-9][0-9]{7,14}$/.test(studioPhone)) {
+    const studioContactUrl = 'https://wa.me/' + studioPhone + '?text=' + encodeURIComponent(studioMessage);
+    for (const link of document.querySelectorAll('[data-studio-contact]')) {
+        link.href = studioContactUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.hidden = false;
+    }
+    document.getElementById('studioContactNote').hidden = true;
+}
