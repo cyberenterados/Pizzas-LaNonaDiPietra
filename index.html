@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F6E9D6">
+    <title>La Nona di Pietra | Menú QR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand-info" href="#inicio">
+                <span class="logo-icon" aria-hidden="true">N</span>
+                <span class="brand-name">La Nona di Pietra<span class="brand-subtitle">Pizzería italiana</span></span>
+            </a>
+            <button type="button" class="cart-trigger" aria-label="Ver mi pedido" aria-controls="cartDrawer" onclick="toggleCart(this)">
+                <span>Mi pedido</span><span id="cart-badge" class="badge-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <section class="presentation" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Horno a la piedra · Estilo siciliano</p>
+                <h1 id="hero-title">Tradición siciliana<br> <em>en Buenos Aires.</em></h1>
+                <p>Los secretos de la nona en cada pizza.</p>
+                <a class="hero-link" href="#menu">Explorá la carta <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="hero-figure">
+                <img src="assets/images/fachada-boceto.jpg" alt="Boceto de la fachada con toldo rojo, azulejos sicilianos y horno a la vista" width="1400" height="788" fetchpriority="high">
+                <figcaption>Palermo <span aria-hidden="true">◆</span> Villa Ortúzar</figcaption>
+            </figure>
+        </section>
+
+        <section id="publicPromotions" class="hero-mobile promo-section" aria-labelledby="promotion-title" hidden>
+            <h2 id="promotion-title">Promociones del momento</h2>
+            <div class="promo-grid"></div>
+        </section>
+
+        <section id="menu" class="menu-section" aria-labelledby="menu-title">
+            <div class="section-title">
+                <h2 id="menu-title">La carta</h2>
+                <p>Elegí cómo vas a pedir para ver los precios.</p>
+                <button class="download-carta" type="button" onclick="generateFlyerPDF(activeMode)">Descargar carta en PDF</button>
+            </div>
+
+            <div class="menu-controls">
+                <div class="mode-tabs" role="group" aria-label="Modalidad del pedido">
+                    <button class="tab-btn active" aria-pressed="true" onclick="changeOrderMode('mostrador', this)">Mostrador</button>
+                    <button class="tab-btn" aria-pressed="false" onclick="changeOrderMode('delivery', this)">Delivery</button>
+                    <button class="tab-btn" aria-pressed="false" onclick="changeOrderMode('salon', this)">Salón</button>
+                </div>
+                <div class="mobile-search">
+                    <input type="search" id="mobileSearch" aria-label="Buscar en la carta" placeholder="Buscá una pizza o un plato" oninput="filterMobileMenu()">
+                </div>
+            </div>
+
+            <nav class="cat-sticky-nav" id="categoryNav" aria-label="Categorías de la carta"></nav>
+            <div id="dynamicMenuContainer" class="products-wrapper"></div>
+        </section>
+    </main>
+
+    <dialog id="cartDrawer" class="cart-drawer" aria-labelledby="cart-title">
+        <div class="drawer-header">
+            <div>
+                <h2 id="cart-title">Tu pedido</h2>
+                <p id="cartMode">Mostrador</p>
+            </div>
+            <button type="button" class="btn-close-drawer" aria-label="Cerrar pedido" onclick="toggleCart()" autofocus>×</button>
+        </div>
+        <div id="cartItemsContainer" class="drawer-body"></div>
+        <div class="drawer-footer">
+            <div class="total-line">
+                <span>Total estimado</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button type="button" id="orderAction" class="btn-whatsapp-order" onclick="sendWhatsAppOrder()">Previsualizá tu pedido</button>
+            <p id="orderPreviewNote" class="order-preview-note">Boceto del cliente. Esta acción muestra el mensaje de pedido.</p>
+            <pre id="orderPreview" class="order-preview" aria-live="polite" hidden></pre>
+        </div>
+    </dialog>
+
+    <button type="button" class="floating-cart-bar" aria-controls="cartDrawer" onclick="toggleCart(this)" hidden>
+        <span class="cart-bar-info">
+            <span id="floatingCartCount" class="count-pill">0</span>
+            <span>Ver mi pedido</span>
+        </span>
+        <span id="floatingCartTotal">$0</span>
+    </button>
+
+    <footer class="mobile-footer">
+        <p class="footer-brand">La Nona di Pietra</p>
+        <p>Palermo y Villa Ortúzar · Buenos Aires</p>
+        <p class="footer-note">Boceto para presentación · Fotografías de muestra</p>
+    </footer>
+
+    <script src="product-photos.js"></script>
+    <script src="catalog.js"></script>
+    <script src="promotions.js"></script>
+    <script src="generate_pdf.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

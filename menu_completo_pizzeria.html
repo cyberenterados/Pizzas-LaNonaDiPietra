@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Completo - La Nona di Pietra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #b81d28;
+            --accent: #f4a261;
+            --bg-dark: #0f0c0b;
+            --card-bg: rgba(26, 20, 18, 0.85);
+            --text-light: #f1faee;
+            --text-gold: #e9c46a;
+            --border: rgba(244, 162, 97, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1551269901-5c5e14c25df7?q=80&w=2000') center/cover fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* Header Premium */
+        header {
+            background: rgba(15, 12, 11, 0.95);
+            border-bottom: 2px solid var(--accent);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--primary);
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+        }
+
+        .header-subtitle {
+            color: var(--text-gold);
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* Control de Modalidades */
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text-light);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active, .mode-btn:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(244, 162, 97, 0.4);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Filtros por Categoría */
+        .category-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .cat-link {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 10px 18px;
+            border-radius: 8px;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .cat-link:hover, .cat-link.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Secciones y Grillas */
+        .category-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text-gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Tarjeta de Producto Premium */
+        .product-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-bottom: 1.2rem;
+            min-height: 38px;
+            line-height: 1.4;
+        }
+
+        /* Precios */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: auto;
+        }
+
+        .price-table td {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .price-label {
+            color: #ddd;
+        }
+
+        .price-val {
+            text-align: right;
+            font-weight: 700;
+            color: var(--text-gold);
+            font-size: 1.05rem;
+        }
+
+        .price-tax {
+            display: block;
+            text-align: right;
+            font-size: 0.72rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .badge-new {
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* Footer */
+        footer {
+            background: #080605;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-title { font-size: 2.1rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        .product-photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+    </style>
+    <link rel="stylesheet" href="internal.css">
+</head>
+<body class="full-menu-view">
+
+    <header>
+        <div class="header-title">La Nona di Pietra</div>
+        <div class="header-subtitle">Menú Tradicional & Carta Completa</div>
+        
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('mostrador')">Mostrador (Take Away)</button>
+            <button class="mode-btn" onclick="setMode('delivery')">Delivery</button>
+            <button class="mode-btn" onclick="setMode('salon')">Salón</button>
+            <button class="mode-btn" type="button" onclick="generateFlyerPDF(currentMode)">Descargar PDF</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Navegación por Categorías -->
+        <div class="category-nav" id="categoryNav"></div>
+
+        <!-- Render de Secciones del Menú -->
+        <div id="menuSections"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 La Nona di Pietra | Todos los precios expresados en pesos argentinos ($)</p>
+        <p style="margin-top:5px; color: var(--accent);">Descuento del 10% abonando en efectivo (según condiciones de modalidad).</p>
+    </footer>
+
+    <script src="product-photos.js"></script>
+    <script src="catalog.js"></script>
+    <script src="promotions.js"></script>
+    <script src="generate_pdf.js"></script>
+    <script>
+        const catalogData = JSON.parse(localStorage.getItem('italia_menu_crud')) || defaultCatalog;
+        let currentMode = 'mostrador';
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const nav = document.getElementById('categoryNav');
+            const main = document.getElementById('menuSections');
+            
+            nav.innerHTML = '';
+            main.innerHTML = '';
+
+            const structuredData = Object.create(null);
+            catalogData.filter(item => item.status === 'active').forEach(item => {
+                (structuredData[item.category] ||= []).push(item);
+            });
+            Object.keys(structuredData).forEach((cat, index) => {
+                const catId = 'cat-' + index;
+                nav.innerHTML += `<a class="cat-link ${index===0?'active':''}" href="#${catId}">${escapeText(cat)}</a>`;
+
+                let itemsHtml = '';
+                structuredData[cat].forEach(item => {
+                    const priceData = item.prices[currentMode] || {};
+                    let priceRows = '';
+
+                    if (priceData.p) {
+                        priceRows += `<tr><td class="price-label">Porción</td><td class="price-val">$${priceData.p.toLocaleString('es-AR')}<span class="price-tax">s/imp $${Math.round(priceData.p*0.8264).toLocaleString('es-AR')}</span></td></tr>`;
+                    }
+                    if (priceData.c) {
+                        priceRows += `<tr><td class="price-label">Chica</td><td class="price-val">$${priceData.c.toLocaleString('es-AR')}<span class="price-tax">s/imp $${Math.round(priceData.c*0.8264).toLocaleString('es-AR')}</span></td></tr>`;
+                    }
+                    if (priceData.g) {
+                        priceRows += `<tr><td class="price-label">Grande</td><td class="price-val">$${priceData.g.toLocaleString('es-AR')}<span class="price-tax">s/imp $${Math.round(priceData.g*0.8264).toLocaleString('es-AR')}</span></td></tr>`;
+                    }
+                    if (priceData.u) {
+                        priceRows += `<tr><td class="price-label">Unidad / Porción</td><td class="price-val">$${priceData.u.toLocaleString('es-AR')}<span class="price-tax">s/imp $${Math.round(priceData.u*0.8264).toLocaleString('es-AR')}</span></td></tr>`;
+                    }
+
+                    itemsHtml += `
+                        <div class="product-card">
+                            ${ProductPhotos.markup(item)}
+                            <div>
+                                <div class="product-title">
+                                    ${escapeText(item.name)} ${item.isNew ? '<span class="badge-new">¡NUEVO!</span>' : ''}
+                                </div>
+                                <div class="product-desc">${escapeText(item.desc)}</div>
+                            </div>
+                            <table class="price-table">
+                                ${priceRows}
+                            </table>
+                        </div>
+                    `;
+                });
+
+                main.innerHTML += `
+                    <div class="category-section" id="${catId}">
+                        <div class="section-header">
+                            <h2>${escapeText(cat)}</h2>
+                        </div>
+                        <div class="grid">${itemsHtml}</div>
+                    </div>
+                `;
+            });
+            ProductPhotos.hydrate(main);
+        }
+
+        window.onload = renderMenu;
+    </script>
+</body>
+</html>

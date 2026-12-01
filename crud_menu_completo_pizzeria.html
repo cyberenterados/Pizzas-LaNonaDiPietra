@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Menú Completo - La Nona di Pietra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #b81d28;
+            --accent: #f4a261;
+            --bg-dark: #0f0c0b;
+            --card-bg: rgba(26, 20, 18, 0.95);
+            --text-light: #f1faee;
+            --text-gold: #e9c46a;
+            --border: rgba(244, 162, 97, 0.25);
+            --danger: #d90429;
+            --success: #2a9d8f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), 
+                        url('https://images.unsplash.com/photo-1551269901-5c5e14c25df7?q=80&w=2000') center/cover fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        header {
+            background: rgba(15, 12, 11, 0.98);
+            border-bottom: 2px solid var(--accent);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            width: 320px;
+            outline: none;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e76f51;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: rgba(0,0,0,0.5);
+            color: var(--text-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+        }
+
+        tr:hover {
+            background: rgba(244, 162, 97, 0.05);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-active { background: var(--success); color: #fff; }
+        .badge-paused { background: var(--danger); color: #fff; }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .action-icon:hover {
+            border-color: var(--accent);
+            color: var(--text-gold);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: #14100e;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            color: var(--text-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-gold);
+        }
+
+        input, select, textarea {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .modal-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="internal.css">
+</head>
+<body class="admin-view">
+
+    <header>
+        <div class="header-title">La Nona di Pietra<small>Administración de la carta</small></div>
+        <a class="admin-public-link" href="index.html">Ver menú público</a>
+    </header>
+
+    <main class="container workspace">
+        <nav class="workspace-nav" aria-label="Administración">
+            <button type="button" data-workspace="menu" aria-pressed="true">Carta y PDF</button>
+            <button type="button" data-workspace="promos" aria-pressed="false">Promociones</button>
+        </nav>
+        <section id="workspaceMenu" class="workspace-columns">
+          <section class="workspace-panel">
+            <div class="workspace-heading">
+                <h1>Productos</h1>
+                <button type="button" class="btn" onclick="openModal()">Nuevo producto</button>
+            </div>
+        <div class="toolbar">
+            <input type="text" id="searchBar" class="search-input" placeholder="Buscar por producto o categoría..." aria-label="Buscar productos" oninput="filterMenu()">
+            <span id="totalItems" style="color: var(--text-gold);">Total items: 0</span>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estado</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Mostrador (P/C/G)</th>
+                        <th>Delivery (P/C/G)</th>
+                        <th>Salón (P/C/G)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="crudTableBody"></tbody>
+            </table>
+        </div>
+          </section>
+          <aside class="workspace-panel letter-panel">
+            <div class="workspace-heading"><h2>Vista previa de la carta</h2></div>
+            <div class="letter-controls">
+                <label for="previewMode">Modalidad</label>
+                <select id="previewMode">
+                    <option value="mostrador">Mostrador</option>
+                    <option value="delivery">Delivery</option>
+                    <option value="salon">Salón</option>
+                </select>
+                <button type="button" class="btn" id="downloadMenu">Descargar PDF</button>
+            </div>
+            <p id="letterPageCount" class="preview-note"></p>
+            <div id="letterPreview" class="letter-pages" tabindex="0" role="region" aria-label="Páginas de la carta"></div>
+          </aside>
+        </section>
+        <section id="workspacePromos" class="workspace-columns" hidden>
+          <section class="workspace-panel">
+            <div class="workspace-heading"><h1>Promociones del momento</h1></div>
+            <label for="promoSlot">Banner que querés editar</label>
+            <select id="promoSlot">
+                <option value="0">Promoción 1</option>
+                <option value="1">Promoción 2</option>
+                <option value="2">Promoción 3</option>
+            </select>
+            <datalist id="pizzaSuggestions"></datalist>
+            <datalist id="drinkSuggestions"></datalist>
+            <datalist id="pizzaSizeSuggestions"><option value="Chica"><option value="Grande"><option value="Chica o grande"></datalist>
+            <datalist id="drinkSizeSuggestions"><option value="354 ml"><option value="500 ml"><option value="1 L"><option value="1,5 L"><option value="2 L"></datalist>
+            <form id="promotionForm" class="promo-form">
+                <div class="form-group full"><label for="promoTitle">Título</label><input id="promoTitle" name="title" maxlength="54" required></div>
+                <p class="full preview-note">Podés escribir varias opciones de sabor o tamaño. Por ejemplo, «Muzzarella o napolitana» y «Chica o grande».</p>
+                <div class="form-group"><label for="promoPizza">Sabores de pizza</label><input id="promoPizza" name="pizza" list="pizzaSuggestions" maxlength="74" placeholder="Muzzarella o napolitana"></div>
+                <div class="form-group"><label for="promoPizzaSize">Tamaños de pizza</label><input id="promoPizzaSize" name="pizzaSize" list="pizzaSizeSuggestions" maxlength="42" placeholder="Chica o grande"></div>
+                <div class="form-group"><label for="promoDrink">Sabores de bebida</label><input id="promoDrink" name="drink" list="drinkSuggestions" maxlength="74" placeholder="Cola o limonada"></div>
+                <div class="form-group"><label for="promoDrinkSize">Tamaños de bebida</label><input id="promoDrinkSize" name="drinkSize" list="drinkSizeSuggestions" maxlength="42" placeholder="500 ml o 1,5 L"></div>
+                <div class="form-group"><label for="promoPrice">Precio del combo ($)</label><input id="promoPrice" name="price" type="number" min="0" max="99999999" step="1"></div>
+                <div class="form-group"><label for="promoImage">Foto del banner</label><select id="promoImage" name="image"><option value="0">Pizza al horno</option><option value="1">Tomate y albahaca</option><option value="2">Especial de la casa</option></select></div>
+                <div class="form-group full"><label for="promoMessage">Mensaje o condiciones</label><textarea id="promoMessage" name="message" rows="2" maxlength="104" placeholder="Válida hasta el domingo"></textarea></div>
+                <div class="promo-publish full">
+                    <label><input name="active" type="checkbox"> Mostrar en el menú público</label>
+                    <button class="btn" type="submit">Guardar promoción</button>
+                </div>
+                <div class="promo-export form-group full">
+                    <h2>Descargar banner</h2>
+                    <div class="promo-export-fields">
+                        <label>Tamaño <select name="pageSize"><option value="carta">Carta · 21,59 × 27,94 cm</option><option value="cuarto-carta">¼ carta · 10,80 × 13,97 cm</option></select></label>
+                        <label>Formato <select name="format"><option value="png">PNG</option><option value="jpg">JPG</option></select></label>
+                        <button class="btn" id="exportPromotion" type="button">Descargar imagen</button>
+                    </div>
+                </div>
+                <p id="promoStatus" class="full" role="status"></p>
+            </form>
+          </section>
+          <aside class="workspace-panel banner-panel">
+            <div class="workspace-heading"><h2>Vista previa del banner</h2></div>
+            <canvas id="promoPreview" width="425" height="550" role="img" aria-label="Vista previa de la promoción seleccionada"></canvas>
+          </aside>
+        </section>
+    </main>
+
+    <!-- Modal Formulario -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal product-edit-modal">
+            <div class="modal-title" id="modalHeading">Editar Producto</div>
+            <div class="product-edit-layout">
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="editIndex">
+                <fieldset class="admin-photo-field">
+                    <legend>Foto del producto</legend>
+                    <label for="productPhoto">JPG, PNG o WebP · máximo 1 MB</label>
+                    <input type="file" id="productPhoto" accept="image/jpeg,image/png,image/webp" style="display:block; max-width:100%; margin:.5rem 0">
+                    <img id="productPhotoPreview" alt="Foto actual" width="120" hidden>
+                    <label hidden><input type="checkbox" id="removeProductPhoto"> Quitar foto actual</label>
+                    <p id="productPhotoError" role="alert"></p>
+                </fieldset>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pName">Nombre del Producto</label>
+                        <input type="text" id="pName" maxlength="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pCategory">Categoría</label>
+                        <select id="pCategory" required>
+                            <option value="Pizzas Clásicas">Pizzas Clásicas</option>
+                            <option value="Pizzas Especiales">Pizzas Especiales</option>
+                            <option value="Calzones">Calzones</option>
+                            <option value="Empanadas y Tartas">Empanadas y Tartas</option>
+                            <option value="Pastas Artesanales">Pastas Artesanales</option>
+                            <option value="Minutas y Carnes">Minutas y Carnes</option>
+                            <option value="Promociones & Combos">Promociones & Combos</option>
+                            <option value="Postres & Dulces">Postres & Dulces</option>
+                            <option value="Bebidas">Bebidas</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="pDesc">Descripción</label>
+                        <textarea id="pDesc" rows="2" maxlength="500"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pStatus">Estado</label>
+                        <select id="pStatus">
+                            <option value="active">Disponible</option>
+                            <option value="paused">Pausado (Sin Stock)</option>
+                        </select>
+                    </div>
+
+                    <!-- Precios Mostrador -->
+                    <div class="form-group full"><h4 style="color: var(--accent); margin-top: 10px;">Precios Mostrador ($)</h4></div>
+                    <div class="form-group"><label for="mP">Porción / Unidad</label><input type="number" min="0" max="99999999" step="1" id="mP"></div>
+                    <div class="form-group"><label for="mC">Chica</label><input type="number" min="0" max="99999999" step="1" id="mC"></div>
+                    <div class="form-group full"><label for="mG">Grande</label><input type="number" min="0" max="99999999" step="1" id="mG"></div>
+
+                    <!-- Precios Delivery -->
+                    <div class="form-group full"><h4 style="color: var(--accent); margin-top: 10px;">Precios Delivery ($)</h4></div>
+                    <div class="form-group"><label for="dP">Porción / Unidad</label><input type="number" min="0" max="99999999" step="1" id="dP"></div>
+                    <div class="form-group"><label for="dC">Chica</label><input type="number" min="0" max="99999999" step="1" id="dC"></div>
+                    <div class="form-group full"><label for="dG">Grande</label><input type="number" min="0" max="99999999" step="1" id="dG"></div>
+
+                    <!-- Precios Salón -->
+                    <div class="form-group full"><h4 style="color: var(--accent); margin-top: 10px;">Precios Salón ($)</h4></div>
+                    <div class="form-group"><label for="sP">Porción / Unidad</label><input type="number" min="0" max="99999999" step="1" id="sP"></div>
+                    <div class="form-group"><label for="sC">Chica</label><input type="number" min="0" max="99999999" step="1" id="sC"></div>
+                    <div class="form-group full"><label for="sG">Grande</label><input type="number" min="0" max="99999999" step="1" id="sG"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn">Guardar Cambios</button>
+                </div>
+            </form>
+            <aside class="draft-card">
+                <h2>Carta con tus cambios</h2>
+                <p id="draftModeLabel" class="preview-note"></p>
+                <div id="draftPreview" class="letter-pages" tabindex="0" role="region" aria-label="Páginas de la carta en edición"></div>
+            </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="product-photos.js"></script>
+    <script src="catalog.js"></script>
+    <script src="promotions.js"></script>
+    <script src="generate_pdf.js"></script>
+    <script>
+        // Carga completa inicial importada de menu_completo_pizzeria
+        let savedCatalog = localStorage.getItem('italia_menu_crud');
+        let menuList = JSON.parse(savedCatalog) || defaultCatalog;
+        let savingProduct = false;
+
+        function persistMenu(nextMenu) {
+            if (localStorage.getItem('italia_menu_crud') !== savedCatalog) {
+                throw new Error('La carta cambió en otra pestaña. Recargá antes de editar.');
+            }
+            const nextCatalog = JSON.stringify(nextMenu);
+            localStorage.setItem('italia_menu_crud', nextCatalog);
+            savedCatalog = nextCatalog;
+            menuList = nextMenu;
+        }
+
+        function renderTable(data = menuList) {
+            const tbody = document.getElementById('crudTableBody');
+            tbody.innerHTML = '';
+            document.getElementById('totalItems').innerText = `Total items: ${data.length}`;
+
+            data.forEach(item => {
+                const realIndex = menuList.indexOf(item);
+                const formatP = (obj) => {
+                    if (!obj) return '-';
+                    let parts = [];
+                    if (obj.p) parts.push(`P:$${obj.p}`);
+                    if (obj.c) parts.push(`C:$${obj.c}`);
+                    if (obj.g) parts.push(`G:$${obj.g}`);
+                    return parts.length ? parts.join('/') : '-';
+                };
+
+                const badge = item.status === 'active' 
+                    ? `<span class="badge badge-active">Disponible</span>` 
+                    : `<span class="badge badge-paused">Pausado</span>`;
+
+                tbody.insertAdjacentHTML("beforeend", `
+                    <tr>
+                        <td>${badge}</td>
+                        <td><strong>${escapeText(item.name)}</strong><br><small>${escapeText(item.desc)}</small></td>
+                        <td>${escapeText(item.category)}</td>
+                        <td data-label="Mostrador">${formatP(item.prices.mostrador)}</td>
+                        <td data-label="Delivery">${formatP(item.prices.delivery)}</td>
+                        <td data-label="Salón">${formatP(item.prices.salon)}</td>
+                        <td class="actions">
+                            <button type="button" class="action-icon" onclick="editProduct(${realIndex})">Editar</button>
+                            <button type="button" class="action-icon" onclick="toggleStatus(${realIndex})">${item.status === 'active' ? 'Pausar' : 'Activar'}</button>
+                            <button type="button" class="action-icon" onclick="deleteProduct(${realIndex})">Eliminar</button>
+                        </td>
+                    </tr>
+                `);
+            });
+            if (data === menuList) {
+                renderLetter();
+                updatePromoSuggestions();
+            }
+        }
+
+        function openModal(index = null) {
+            if (savingProduct) return;
+            document.getElementById('productPhotoError').textContent = '';
+            document.getElementById('modalOverlay').style.display = 'flex';
+            if (index !== null) {
+                document.getElementById('modalHeading').innerText = "Editar Producto";
+                document.getElementById('editIndex').value = index;
+                const item = menuList[index];
+                document.getElementById('pName').value = item.name;
+                document.getElementById('pCategory').value = item.category;
+                document.getElementById('pDesc').value = item.desc || '';
+                document.getElementById('pStatus').value = item.status || 'active';
+
+                document.getElementById('mP').value = item.prices.mostrador?.p || '';
+                document.getElementById('mC').value = item.prices.mostrador?.c || '';
+                document.getElementById('mG').value = item.prices.mostrador?.g || '';
+
+                document.getElementById('dP').value = item.prices.delivery?.p || '';
+                document.getElementById('dC').value = item.prices.delivery?.c || '';
+                document.getElementById('dG').value = item.prices.delivery?.g || '';
+
+                document.getElementById('sP').value = item.prices.salon?.p || '';
+                document.getElementById('sC').value = item.prices.salon?.c || '';
+                document.getElementById('sG').value = item.prices.salon?.g || '';
+            } else {
+                document.getElementById('modalHeading').innerText = "Nuevo Producto";
+                document.getElementById('editIndex').value = '';
+                document.getElementById('productForm').reset();
+            }
+            ProductPhotos.resetEditor(index === null ? null : menuList[index]);
+            renderDraft();
+        }
+
+        function closeModal() {
+            if (savingProduct) return;
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        function productFromForm() {
+            const parseVal = (id) => {
+                const v = document.getElementById(id).value;
+                return v !== '' ? parseInt(v) : null;
+            };
+
+            return {
+                name: document.getElementById('pName').value.trim(),
+                category: document.getElementById('pCategory').value,
+                desc: document.getElementById('pDesc').value,
+                status: document.getElementById('pStatus').value,
+                prices: {
+                    mostrador: { p: parseVal('mP'), c: parseVal('mC'), g: parseVal('mG') },
+                    delivery: { p: parseVal('dP'), c: parseVal('dC'), g: parseVal('dG') },
+                    salon: { p: parseVal('sP'), c: parseVal('sC'), g: parseVal('sG') }
+                }
+            };
+
+        }
+
+        async function saveProduct(e) {
+            e.preventDefault();
+            if (savingProduct) return;
+            const index = document.getElementById('editIndex').value;
+            const newItem = productFromForm();
+            if (!newItem.name) {
+                document.getElementById('productPhotoError').textContent = 'Escribí un nombre para el producto.';
+                document.getElementById('pName').focus();
+                return;
+            }
+            const file = document.getElementById('productPhoto').files[0];
+            const removePhoto = document.getElementById('removeProductPhoto').checked;
+            const errorLabel = document.getElementById('productPhotoError');
+            const previous = index === '' ? null : menuList[index];
+            const nextMenu = [...menuList];
+            let uploadedId;
+            savingProduct = true;
+            errorLabel.textContent = '';
+
+            try {
+                if (file) uploadedId = await ProductPhotos.store(file);
+                const photoId = uploadedId ?? (removePhoto ? null : previous?.photoId);
+                const updated = { ...previous, ...newItem };
+                if (photoId) updated.photoId = photoId;
+                else delete updated.photoId;
+                if (removePhoto && !uploadedId) updated.hideSamplePhoto = true;
+                nextMenu[index === '' ? nextMenu.length : Number(index)] = updated;
+                persistMenu(nextMenu);
+            } catch (error) {
+                ProductPhotos.remove(uploadedId);
+                errorLabel.textContent = error instanceof DOMException
+                    ? 'No se pudo guardar. Revisá el espacio y los permisos del navegador.'
+                    : error.message;
+                return;
+            } finally {
+                savingProduct = false;
+            }
+
+            if (uploadedId || removePhoto) ProductPhotos.remove(previous?.photoId);
+            closeModal();
+            renderTable();
+        }
+
+        function toggleStatus(index) {
+            if (savingProduct) return;
+            const item = menuList[index];
+            const nextMenu = [...menuList];
+            nextMenu[index] = { ...item, status: item.status === 'active' ? 'paused' : 'active' };
+            try {
+                persistMenu(nextMenu);
+                renderTable();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        function deleteProduct(index) {
+            if (savingProduct || !confirm('¿Eliminar "' + menuList[index].name + '" del menú?')) return;
+            const item = menuList[index];
+            try {
+                persistMenu(menuList.filter((_, position) => position !== index));
+                ProductPhotos.remove(item.photoId);
+                renderTable();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        function editProduct(index) {
+            openModal(index);
+        }
+
+        function filterMenu() {
+            const query = document.getElementById('searchBar').value.toLowerCase();
+            const filtered = menuList.filter(i => 
+                i.name.toLowerCase().includes(query) || 
+                i.category.toLowerCase().includes(query)
+            );
+            renderTable(filtered);
+        }
+
+        const previewMode = document.getElementById('previewMode');
+
+        function renderLetter() {
+            const preview = document.getElementById('letterPreview');
+            const count = MenuPDF.preview(preview, menuList, previewMode.value);
+            document.getElementById('letterPageCount').textContent = count === 1 ? '1 página · Carta' : count + ' páginas · Carta';
+            preview.scrollTop = 0;
+        }
+
+        function updatePromoSuggestions() {
+            for (const [id, pattern] of [['pizzaSuggestions', /^pizzas/i], ['drinkSuggestions', /^bebidas/i]]) {
+                const names = new Set(menuList.filter(item => item.status === 'active' && pattern.test(item.category)).map(item => item.name));
+                document.getElementById(id).replaceChildren(...Array.from(names, name => {
+                    const option = document.createElement('option');
+                    option.value = name;
+                    return option;
+                }));
+            }
+        }
+
+        function renderDraft() {
+            const product = productFromForm();
+            const index = document.getElementById('editIndex').value;
+            const draft = [...menuList];
+            if (product.name) draft[index === '' ? draft.length : Number(index)] = product;
+            document.getElementById('draftModeLabel').textContent = previewMode.selectedOptions[0].textContent + ' · Borrador';
+            MenuPDF.preview(document.getElementById('draftPreview'), draft, previewMode.value);
+        }
+
+        let draftFrame;
+        document.getElementById('productForm').addEventListener('input', event => {
+            if (event.target.type === 'file' || event.target.type === 'checkbox') return;
+            cancelAnimationFrame(draftFrame);
+            draftFrame = requestAnimationFrame(renderDraft);
+        });
+        previewMode.addEventListener('change', renderLetter);
+        document.getElementById('downloadMenu').addEventListener('click', () => MenuPDF.download(menuList, previewMode.value));
+        const menuWorkspace = document.getElementById('workspaceMenu');
+        const promoWorkspace = document.getElementById('workspacePromos');
+        const workspaceButtons = [...document.querySelectorAll('[data-workspace]')];
+        workspaceButtons.forEach(button => button.addEventListener('click', () => {
+            const showPromos = button.dataset.workspace === 'promos';
+            menuWorkspace.hidden = showPromos;
+            promoWorkspace.hidden = !showPromos;
+            workspaceButtons.forEach(entry => entry.setAttribute('aria-pressed', String(entry === button)));
+        }));
+        Promotions.initEditor(document.getElementById('promotionForm'));
+        renderTable();
+    </script>
+</body>
+</html>
