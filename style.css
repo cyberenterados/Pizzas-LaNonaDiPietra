@@ -383,12 +383,78 @@ a { color: inherit; }
     text-decoration: none;
 }
 .studio-whatsapp svg { flex-shrink: 0; }
+.studio-whatsapp { text-align: left; }
+.help-chat-badge {
+    position: absolute;
+    top: -.4rem;
+    right: 0;
+    display: grid;
+    place-items: center;
+    min-width: 1.35rem;
+    min-height: 1.35rem;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--color-pomodoro);
+    color: white;
+    font-size: .7rem;
+    font-weight: 700;
+}
+.help-chat {
+    position: fixed;
+    inset: auto max(.85rem, env(safe-area-inset-right)) max(.85rem, env(safe-area-inset-bottom)) auto;
+    margin: 0;
+    padding: 0;
+    width: min(23rem, calc(100% - 1.7rem));
+    max-height: calc(100% - 1.7rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    color: var(--color-charcoal);
+    background: var(--color-paper);
+}
+.help-chat::backdrop { background: #1d241c73; }
+.help-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .55rem 1rem;
+    background: #08724b;
+    color: white;
+}
+.help-chat-header h2 { font: 700 1.2rem var(--font-display); }
+.help-chat-header button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+}
+.help-chat-body { padding: 1rem; }
+.help-chat-message { margin: 0 0 .75rem; padding: .75rem; background: var(--color-cream); border-radius: .6rem; }
+.help-chat-actions { display: grid; gap: .4rem; }
+.help-chat-actions :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid var(--color-border);
+    border-radius: .5rem;
+    background: var(--color-paper);
+    color: var(--color-olive);
+    font-weight: 700;
+    text-align: left;
+    text-underline-offset: .2em;
+}
+.help-chat-actions :is(a, button):hover { background: var(--color-cream); }
 .studio-whatsapp-copy { display: grid; gap: .1rem; font-size: .73rem; line-height: 1.2; }
 .studio-whatsapp-copy strong { font-size: .82rem; }
 @media (prefers-reduced-motion: no-preference) {
     .studio-whatsapp { transition: transform .18s ease, background-color .18s ease; }
     .studio-whatsapp:hover, .studio-whatsapp:focus-visible { transform: translateY(-3px); }
+    .help-chat-badge { animation: help-chat-arrival .65s ease-out 2; }
 }
+@keyframes help-chat-arrival { 50% { transform: scale(1.22); } }
 .studio-whatsapp:hover { background: #075e40; }
 body:has(.floating-cart-bar:not([hidden])) .studio-whatsapp { bottom: calc(4.55rem + env(safe-area-inset-bottom)); }
 body:has(.cart-drawer[open]) .studio-whatsapp { visibility: hidden; }

@@ -79,7 +79,7 @@
 
         <section class="demo-location" aria-labelledby="location-title">
             <div class="demo-location-copy">
-                <h2 id="location-title">Ubicación de muestra</h2>
+                <h2 id="location-title" tabindex="-1">Ubicación de muestra</h2>
                 <p><strong>Biblioteca Pública Guido y Spano</strong><br>Güemes 4601, Palermo, CABA</p>
                 <p>Usamos esta biblioteca como referencia para probar el mapa de la demo.</p>
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=Biblioteca+Guido+y+Spano+G%C3%BCemes+4601+Buenos+Aires" target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
@@ -123,10 +123,9 @@
                 <h2 id="studio-title">Una web a la medida de tu restaurante.</h2>
                 <p>La Nona di Pietra es una aplicación profesional de muestra. Combina carta digital, promociones y un panel de gestión para que puedas ver cómo funcionaría en tu negocio.</p>
                 <div class="studio-links">
-                    <a class="studio-cta" data-studio-contact hidden>Consultá por tu proyecto <span aria-hidden="true">↗</span></a>
+                    <a class="studio-cta" href="https://wa.me/5491124926302?text=Hola%2C%20EfectoLocal.%20Vi%20la%20demo%20de%20La%20Nona%20di%20Pietra." target="_blank" rel="noopener noreferrer">Consultá por tu proyecto <span aria-hidden="true">↗</span></a>
                     <a class="studio-site" href="https://efectolocal-solucionesdigitales.vercel.app/" target="_blank" rel="noopener noreferrer">Visitá EfectoLocal <span aria-hidden="true">↗</span></a>
                 </div>
-                <p class="studio-contact-note" id="studioContactNote">Contacto por WhatsApp pendiente de habilitación.</p>
             </div>
             <div class="studio-orbit" aria-hidden="true"><i></i><i></i><span>EL</span></div>
             <ul class="studio-services" aria-label="Servicios de EfectoLocal">
@@ -147,22 +146,41 @@
         </div>
     </footer>
 
-    <a class="studio-whatsapp" href="#efectolocal" data-studio-contact aria-label="¿Querés una web así? Escribile a EfectoLocal por WhatsApp">
+    <button type="button" class="studio-whatsapp" id="helpChatTrigger" aria-haspopup="dialog" aria-controls="helpChat" aria-expanded="false" hidden>
         <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5l-4.4 1.2 1.2-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/>
             <path fill="currentColor" stroke="none" d="M8.7 7.4c-.5 0-1.2.6-1.2 1.7 0 2.1 2.8 5.3 5.4 6.5 1.1.5 2.4.8 3.2-.1.4-.5.6-1.2.4-1.5l-2.1-1c-.3-.1-.4 0-.6.2l-.7.8c-.2.2-.4.1-.6 0a7.9 7.9 0 0 1-2.8-2.5c-.2-.3-.2-.4 0-.6l.6-.7c.1-.2.2-.4.1-.6l-.8-1.8c-.2-.4-.6-.4-.9-.4Z"/>
         </svg>
         <span class="studio-whatsapp-copy">
-            <strong>¿Querés una web así?</strong>
-            <span>Hablemos por WhatsApp</span>
+            <strong>Chat de ayuda</strong>
+            <span>Carta, mapa y manual</span>
         </span>
-    </a>
+        <span class="help-chat-badge" id="helpChatBadge" aria-label="1 mensaje nuevo">1</span>
+    </button>
+
+    <dialog class="help-chat" id="helpChat" aria-labelledby="helpChatTitle">
+        <header class="help-chat-header">
+            <h2 id="helpChatTitle">La Nona di Pietra</h2>
+            <form method="dialog"><button type="submit" autofocus aria-label="Cerrar chat">×</button></form>
+        </header>
+        <div class="help-chat-body">
+            <p class="help-chat-message">¡Hola! 👋 ¿En qué te puedo ayudar?</p>
+            <div class="help-chat-actions">
+                <button type="button" id="helpChatPdf">Descargar carta en PDF</button>
+                <a href="#location-title" id="helpChatLocation">Ver ubicación de muestra</a>
+                <a href="Guia_La_Nona_di_Pietra.pdf" target="_blank" rel="noopener noreferrer">Abrir manual de uso (PDF)</a>
+                <a id="helpChatWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp de EfectoLocal ↗</a>
+            </div>
+            <p id="helpChatStatus" role="status" hidden></p>
+        </div>
+    </dialog>
 
     <script src="product-photos.js"></script>
     <script src="catalog.js"></script>
     <script src="promotions.js"></script>
     <script src="generate_pdf.js"></script>
     <script src="script.js"></script>
+    <script src="help-chat.js"></script>
 </body>
 </html>
 
