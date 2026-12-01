@@ -85,8 +85,9 @@ body.admin-view, body.full-menu-view {
 
 
 [hidden] { display: none !important; }
+.admin-header-links { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .admin-view .admin-public-link { color: var(--color-paper); font-size: .8rem; padding: .5rem; }
-.admin-view main.workspace { max-width: 1460px; }
+.admin-view main.workspace { max-width: 1720px; }
 .workspace-nav { display: flex; gap: .5rem; margin-bottom: 1rem; }
 .workspace-nav button {
     min-height: 44px;
@@ -108,6 +109,7 @@ body.admin-view, body.full-menu-view {
 }
 .admin-view .table-container { margin-top: .5rem; }
 .admin-view .toolbar { margin-bottom: .7rem; }
+.admin-view .admin-preview-link { color: var(--color-olive); font-size: .8rem; font-weight: 700; }
 .admin-view .actions { display: table-cell; }
 .admin-view .action-icon { margin-block: 2px; min-height: 38px; color: var(--color-olive); font-size: .75rem; }
 .letter-controls, .promo-export-fields { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
@@ -146,11 +148,27 @@ body.admin-view, body.full-menu-view {
     .draft-card { position: sticky; top: 0; }
 }
 @media (min-width: 980px) {
-    .workspace-columns { grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr); }
+    #workspacePromos { grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr); }
     .workspace-panel { padding: 1.1rem; }
-    .letter-panel, .banner-panel { position: sticky; top: .6rem; }
+    .banner-panel { position: sticky; top: .6rem; }
 }
-@media (max-width: 700px) {
+@media (min-width: 1360px) {
+    #workspaceMenu { grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 390px); }
+    .letter-panel { position: sticky; top: .6rem; }
+}
+@media (min-width: 801px) {
+    #workspaceMenu th, #workspaceMenu td { padding: .55rem .6rem; }
+    #workspaceMenu td:nth-child(2) { overflow-wrap: anywhere; }
+    #workspaceMenu th:last-child, #workspaceMenu td.actions {
+        position: sticky;
+        right: 0;
+        box-shadow: -1px 0 var(--color-border);
+    }
+    #workspaceMenu th:last-child { background: var(--color-olive); color: var(--color-paper); }
+    #workspaceMenu td.actions { background: var(--color-paper); min-width: 12rem; white-space: nowrap; }
+    #workspaceMenu .action-icon { padding-inline: .42rem; min-height: 40px; }
+}
+@media (max-width: 800px) {
     .admin-view .table-container { border: 0; background: transparent; }
     .admin-view thead { display: none; }
     .admin-view table, .admin-view tbody { display: block; }

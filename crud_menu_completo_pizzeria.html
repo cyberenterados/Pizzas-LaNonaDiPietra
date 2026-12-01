@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRUD Menú Completo - La Nona di Pietra</title>
+    <title>Administración de la carta | La Nona di Pietra</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -234,7 +236,10 @@
 
     <header>
         <div class="header-title">La Nona di Pietra<small>Administración de la carta</small></div>
-        <a class="admin-public-link" href="index.html">Ver menú público</a>
+        <nav class="admin-header-links" aria-label="Enlaces del panel">
+            <a class="admin-public-link" href="Guia_La_Nona_di_Pietra.pdf" target="_blank" rel="noopener">Cómo usar <span>(PDF, nueva pestaña)</span></a>
+            <a class="admin-public-link" href="index.html">Ver menú público</a>
+        </nav>
     </header>
 
     <section class="container admin-access" id="adminAccess" aria-labelledby="adminAccessTitle">
@@ -261,11 +266,12 @@
                 <button type="button" class="btn" onclick="openModal()">Nuevo producto</button>
             </div>
         <div class="toolbar">
+            <a href="#letterPanel" class="admin-preview-link">Ver vista previa de la carta</a>
             <input type="text" id="searchBar" class="search-input" placeholder="Buscar por producto o categoría..." aria-label="Buscar productos" oninput="filterMenu()">
             <span id="totalItems" style="color: var(--text-gold);">Total items: 0</span>
         </div>
 
-        <div class="table-container">
+        <div class="table-container" tabindex="0" role="region" aria-label="Tabla de productos y acciones">
             <table>
                 <thead>
                     <tr>
@@ -282,7 +288,7 @@
             </table>
         </div>
           </section>
-          <aside class="workspace-panel letter-panel">
+          <aside class="workspace-panel letter-panel" id="letterPanel" tabindex="-1">
             <div class="workspace-heading"><h2>Vista previa de la carta</h2></div>
             <div class="letter-controls">
                 <label for="previewMode">Modalidad</label>
@@ -427,7 +433,7 @@
             const workspace = document.getElementById('adminWorkspace');
             const password = document.getElementById('adminPassword');
             const status = document.getElementById('adminAccessStatus');
-            const demoKeyHash = 'c2f5d69923256351312e4a4a508625ea958ec0eaf30282053065733f16a81df8';
+            const demoKeyHash = 'a68389e0d5e86b2458edaf0b578f37b305a08cf8aecadf09462ca462260febe4';
 
             access.querySelector('form').addEventListener('submit', async event => {
                 event.preventDefault();

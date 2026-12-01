@@ -343,6 +343,10 @@ a { color: inherit; }
 .studio-copy h2 { font-size: clamp(1.65rem, 4.8vw, 3.2rem); line-height: 1.05; letter-spacing: -.045em; }
 .studio-copy > p:not(.studio-name) { max-width: 54ch; line-height: 1.55; font-size: .86rem; }
 .studio-cta { width: fit-content; padding: .75rem 1.05rem; border-radius: 2rem; background: #095966; color: white; font-weight: 700; text-decoration: none; }
+.studio-links, .footer-profile { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; }
+.studio-site, .footer-profile a { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; text-underline-offset: .2em; }
+.studio-site { color: #095966; font-size: .85rem; font-weight: 700; }
+.footer-profile a:hover, .studio-site:hover { color: #08747e; }
 .studio-cta:hover { background: #073b4c; }
 .studio-contact-note { color: #37616c; }
 .studio-orbit { display: none; }
@@ -365,14 +369,25 @@ a { color: inherit; }
     position: fixed;
     inset: auto max(.85rem, env(safe-area-inset-right)) max(.85rem, env(safe-area-inset-bottom)) auto;
     z-index: 11;
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    max-width: calc(100vw - 2rem);
+    min-height: 3.25rem;
+    padding: .52rem .85rem .52rem .65rem;
+    border: 1px solid #ffffff80;
+    border-radius: 2rem;
     background: #08724b;
     color: #fff;
     box-shadow: 0 4px 14px #0b352c4a;
+    text-decoration: none;
+}
+.studio-whatsapp svg { flex-shrink: 0; }
+.studio-whatsapp-copy { display: grid; gap: .1rem; font-size: .73rem; line-height: 1.2; }
+.studio-whatsapp-copy strong { font-size: .82rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .studio-whatsapp { transition: transform .18s ease, background-color .18s ease; }
+    .studio-whatsapp:hover, .studio-whatsapp:focus-visible { transform: translateY(-3px); }
 }
 .studio-whatsapp:hover { background: #075e40; }
 body:has(.floating-cart-bar:not([hidden])) .studio-whatsapp { bottom: calc(4.55rem + env(safe-area-inset-bottom)); }
